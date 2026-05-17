@@ -10,7 +10,7 @@ import { IoCloseCircle } from "react-icons/io5";
 import { ToastContainer } from 'react-toastify'
 import JewelleryCategory from './components/JewelleryCategory'
 
-
+ 
 function App() {
 
   const [cartItems, setCartItems] = useState([])
