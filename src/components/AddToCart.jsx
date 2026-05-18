@@ -12,7 +12,7 @@ export default function AddToCart({ setCartItems, item, cartItems }) {
                 position: "top-right",
                 autoClose: 1000,
                 hideProgressBar: false,
-                closeOnClick: false,
+                closeOnClick: true,
                 pauseOnHover: true,
                 draggable: true,
                 progress: undefined,
@@ -26,6 +26,7 @@ export default function AddToCart({ setCartItems, item, cartItems }) {
                 previousRecords.push(item)
 
                 return previousRecords
+                // return [...prev, item]   // This adds the new item to whatever the prev(previous) state had as value and returns it into an array. (short-hand way to acheive what we did just above)
             })
         }} className='bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded w-full'>Add To Cart</button>
     )

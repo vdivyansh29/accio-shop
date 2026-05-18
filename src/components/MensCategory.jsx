@@ -13,9 +13,9 @@ export default function MensCategory({ setCartItems, cartItems }) {
 
     return (
         <section className='px-2 md:px-6 lg:px-8 py-4'>
-            <h2 className='font-bold text-3xl pt-4'>Men's Category</h2>
+            <h2 className='font-extrabold text-3xl mb-6 text-gray-800'>Men's Category</h2>
 
-            <div className='grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
                 {mensCategoryItems.map((item) => {
 
                     return <div key={item.id} className='relative w-fit font-bold text-l'>        {/* Want the div to take only the content width you can use any of these two attributes inside className -> 1. 'w-fit' or 2. 'inline-block */}

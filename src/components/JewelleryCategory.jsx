@@ -12,8 +12,8 @@ function JewelleryCategory({ setCartItems, cartItems }) {
     console.log(jewelleryCategoryItems)
 
     return (
-        <div>
-            <h2 className='font-bold text-3xl pt-4'>Jewellery's Category</h2>
+        <section className='px-2 md:px-6 lg:px-8 py-4'>
+            <h2 className='font-extrabold text-3xl mb-6 text-gray-800'>Jewellery's Category</h2>
 
             <div className='grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2'>
                 {jewelleryCategoryItems.map((item) => {
@@ -40,7 +40,7 @@ function JewelleryCategory({ setCartItems, cartItems }) {
                 })}
 
             </div>
-        </div>
+        </section>
     )
 }
 
