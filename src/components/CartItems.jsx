@@ -44,18 +44,18 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
             </div>
 
 
-            <div>
+            <div className='space-y-3'>
                 {cartItems.length === 0 ? (
-                    <p>Cart is empty</p>
+                    <p className='text-gray-500'>Cart is empty</p>
                 ) : (
                     cartItems.map((item, index) => (
-                        <div>
-                            <img src={item.image} alt={item.title} />
-                            <div>
-                                <div>{item.title}</div>
-                                <div>Qty: 1</div>
+                        <div key={`${item.id}-${index}`} className='flex items-center gap-3 border rounded p-3 bg-white'>
+                            <img src={item.image} alt={item.title} className='h-40 w-27'/>
+                            <div className='flex-1'>
+                                <div className='font-semibold'>{item.title}</div>
+                                <div className='text-sm text-gray-500'>Qty: 1</div>
                             </div>
-                            <div>${Number(item.price).toFixed(2)}</div>
+                            <div className='font-bold'>₹{Number(item.price).toFixed(2)}</div>
                         </div>
                     ))
                 )}
@@ -63,7 +63,7 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
 
 
             {/* Container showing order summary with subtotal, shipping , total amount etc... */}
-            <div>
+            <div className='mt-6 border-t pt-4'>
                 <div className='flex justify-between text-gray-700 mb-2'>
                     <div>Subtotal</div>
                     <div>₹{subtotal.toFixed(2)}</div>
@@ -76,12 +76,12 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
                     <div>Taxes</div>
                     <div>₹{tax.toFixed(2)}</div>
                 </div>
-                <div className='flex justify-between text-gray-700 mb-2'>
+                <div className='flex justify-between text-lg font-bold mt-4'>
                     <div>Order Total</div>
                     <div>₹{total.toFixed(2)}</div>
                 </div>
 
-                <button>
+                <button className={`mt-5 w-full py-3 text-white font-semibold rounded ${isSending ? 'br-gray-400 cursor-not-allowed' : 'bg-orange-500 hover:bg-orange-600'}`}>
                     {isSending ? 'Placing order...' : 'Buy Now'}
                 </button>
             </div>
