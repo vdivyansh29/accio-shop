@@ -3,6 +3,7 @@ import ReactModal from 'react-modal'
 import { IoCloseCircle } from 'react-icons/io5'
 import { toast } from 'react-toastify'
 import { MdEmail } from 'react-icons/md'
+import emailjs from '@emailjs/browser'
 
 export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, setCartItems }) {
 
@@ -60,7 +61,7 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
         return items.map(it => `
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;">
                 <div style="display:flex;gap:12px;align-items:center">
-                <img src="${'https://m.media-amazon.com/images/G/31/MA2025/JUP/SD/Halo/Tshirts__Polos._CB800645028_.png'}" style="width:60px;height:60px;object-fit:contain;border-radius:6px" />
+                <img src="${it.image}" style="width:60px;height:60px;object-fit:contain;border-radius:6px" />
                 <div>
                     <div style="font-weight:600">${it.title}</div>
                     <div style="font-size:12px;color:#666">QTY: 1</div>
