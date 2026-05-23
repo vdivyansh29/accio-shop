@@ -5,11 +5,8 @@ import AddToCart from './AddToCart';
 
 
 function JewelleryCategory({ setCartItems, cartItems }) {
-
-
+    
     const jewelleryCategoryItems = data.filter((item) => item.category == 'jewelery')
-
-    console.log(jewelleryCategoryItems)
 
     return (
         <section className='px-2 md:px-6 lg:px-8 py-4'>

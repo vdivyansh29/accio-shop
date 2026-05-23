@@ -11,13 +11,10 @@ import { ToastContainer } from 'react-toastify'
 import JewelleryCategory from './components/JewelleryCategory'
 import CartItems from './components/CartItems'
 
-
 function App() {
 
   const [cartItems, setCartItems] = useState([])
   const [isSideBarOpen, setIsSideBarOpen] = useState(false)
-
-  // console.log(cartItems, 'cart items in app')
 
   return (
     <div className='min-h-screen bg-gray-50'>
@@ -27,7 +24,6 @@ function App() {
         <MensCategory setCartItems={setCartItems} cartItems={cartItems} />
         <JewelleryCategory setCartItems={setCartItems} cartItems={cartItems} />
       </main>
-
 
       <CartItems isSideBarOpen={isSideBarOpen} setIsSideBarOpen={setIsSideBarOpen} cartItems={cartItems} setCartItems={setCartItems} />
       <ToastContainer />

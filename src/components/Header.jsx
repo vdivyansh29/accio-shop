@@ -1,7 +1,6 @@
 import React from 'react'
 import { FaShoppingCart } from "react-icons/fa";
 
-
 export default function Header({ cartItems, setIsSideBarOpen }) {
     return (
         <div className='flex justify-between bg-slate-500 p-5'>
@@ -13,5 +12,5 @@ export default function Header({ cartItems, setIsSideBarOpen }) {
             </div>
 
         </div>
-    )   
+    )
 }

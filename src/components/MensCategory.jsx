@@ -6,10 +6,7 @@ import AddToCart from './AddToCart';
 
 export default function MensCategory({ setCartItems, cartItems }) {
 
-    // console.log(data, 'json data in mens-category')
     const mensCategoryItems = data.filter((item) => item.category == 'mens-clothing')
-
-    // console.log(mensCategoryItems, 'mens-clothing filter-data onlyy')
 
     return (
         <section className='px-2 md:px-6 lg:px-8 py-4'>
@@ -18,16 +15,16 @@ export default function MensCategory({ setCartItems, cartItems }) {
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
                 {mensCategoryItems.map((item) => {
 
-                    return <div key={item.id} className='relative w-fit font-bold text-l'>        {/* Want the div to take only the content width you can use any of these two attributes inside className -> 1. 'w-fit' or 2. 'inline-block */}
+                    return <div key={item.id} className='relative w-fit font-bold text-l'>                  {/* Want the div to take only the content width you can use any of these two attributes inside className -> 1. 'w-fit' or 2. 'inline-block */}
 
-                        <img src={item.image} alt="men's clothing category" className='h-90 w-60' />        {/* Since the image link is not working we have used a static value here but this is how it should be done for dynamic => src={item.image} */}
+                        <img src={item.image} alt="men's clothing category" className='h-90 w-60' />        {/* We can use the static value of image in src as string, 'src="image-url-here"' */}
 
-                        <div className='absolute bottom-0 bg-white/50 w-full'>      {/* To acheive the blur effect I have used "bg-white/50" which means 50% of the bg will give transparent blur effect */}
+                        <div className='absolute bottom-0 bg-white/50 w-full'>                            {/* To acheive the blur effect I have used "bg-white/50" which means 50% of the bg will give transparent blur effect */}
                             <h4 className='text-center'>{item.title}</h4>
 
                             <div className='flex justify-between'>
 
-                                <span>{item.price}</span>        {/* To get the "₹" sign => Ctrl + Alt + 4 */}
+                                <span>{item.price}</span>                                                   {/* To get the "₹" sign => Ctrl + Alt + 4 */}
                                 <span className='flex gap-1'>
                                     <RiStarSFill /> {item.rating.rate} ({item.rating.count})
                                 </span>

@@ -2,18 +2,16 @@ import React, { useState } from 'react'
 import ReactModal from 'react-modal'
 import { IoCloseCircle } from 'react-icons/io5'
 import { toast } from 'react-toastify'
-import { MdEmail } from 'react-icons/md'
 import emailjs from '@emailjs/browser'
 
 export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, setCartItems }) {
 
     const [isSending, setIsSending] = useState(false)
 
-
     // Compute totals
     const subtotal = cartItems.reduce((s, i) => s + Number(i.price || 0), 0)
-    const shipping = 0 // took as an example, will make it dynamic afterwards
-    const tax = +(subtotal * 0.05).toFixed(2)
+    const shipping = 0                              // took as an example, will make it dynamic afterwards
+    const tax = +(subtotal * 0.05).toFixed(2)       // +(value.toFixed(2)) -> This is uniary operator, that converts a value into a Number. Rather than using the traditional "Number(value.toFixed(2))" or "parseFloat(value.toFixed(2))" 
     const total = +(subtotal + shipping + tax).toFixed(2)
 
     const handleBuyNow = async () => {
@@ -25,7 +23,7 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
         setIsSending(true)
 
         const serviceID = 'service_cj8fn58'
-        const templateID = 'template_291hlwh'
+        const templateID = 'template_src3z8b'
         const publicKey = '4nxE3Xuix76oDCY81'
 
         const templateParams = {
@@ -38,13 +36,10 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
             name: 'Customer'
         }
 
-        console.log(templateParams)
-
         try {
             await emailjs.send(serviceID, templateID, templateParams, publicKey)
             toast.success('Order placed! Confimation email sent.')
-            // Clear cart after success
-            setCartItems([])
+            setCartItems([])                                                        // Clear cart after success
             setIsSideBarOpen(false)
         } catch (err) {
             console.error('Order email failed:', err)
@@ -53,7 +48,6 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
             setIsSending(false)
         }
     }
-
 
     // Build HTML list for orders
     const buildOrdersHtml = (items) => {
@@ -67,7 +61,7 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
                     <div style="font-size:12px;color:#666">QTY: 1</div>
                 </div>
                 </div>
-                <div style="font-weight:700;padding-left:12px">$${Number(it.price).toFixed(2)}</div>
+                <div style="font-weight:700;padding-left:12px">${Number(it.price).toFixed(2)}</div>
             </div>`).join('');
     }
 
@@ -87,7 +81,6 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
                 </button>
             </div>
 
-
             <div className='space-y-3'>
                 {cartItems.length === 0 ? (
                     <p className='text-gray-500'>Cart is empty</p>
@@ -104,7 +97,6 @@ export default function CartItems({ isSideBarOpen, setIsSideBarOpen, cartItems, 
                     ))
                 )}
             </div>
-
 
             {/* Container showing order summary with subtotal, shipping , total amount etc only when the is something added to cart otherwise it is hidden*/}
             {cartItems.length > 0 && (
